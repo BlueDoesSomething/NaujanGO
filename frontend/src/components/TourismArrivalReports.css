@@ -1,5 +1,19 @@
 .tourism-reports, .tourism-reminder { min-width: 0; color: var(--text, #1f2937); }
 .tourism-reports h2 { font-size: 1.2rem; }
+/* Vertical rhythm. The global `* { margin: 0 }` reset strips the browser
+   defaults from <p>, <button> and <h2>, so the intro copy, the CTA and the
+   "Report history" heading otherwise render flush against each other. */
+.tourism-reports > p { margin: 0 0 1.25rem; }
+.tourism-reports > .tourism-notice,
+.tourism-reports > .tourism-error { margin-top: 1rem; }
+/* The CTA is an inline-block <button>, so its bottom margin does NOT collapse
+   with the next sibling — every predecessor of "Report history" (the button,
+   the intro copy or the editor panel) already supplies its own bottom margin,
+   hence margin-top: 0 here to avoid the two stacking. */
+.tourism-reports > .gov-btn-primary { margin: 0 0 1.75rem; }
+.tourism-reports > h2 { margin: 0 0 1.25rem; }
+.tourism-reports .tourism-editor h2 { margin: 0 0 1.25rem; }
+.tourism-reports .tourism-editor .tourism-feedback { margin-bottom: 1rem; }
 /* Reminder heading follows the overview hierarchy (was 1.2rem blue) */
 .gov-dashboard .tourism-reminder h2 { margin: 0 0 0.75rem; font-size: 1.15rem; font-weight: 800; color: #1b5e20; }
 [data-theme="dark"] .gov-dashboard .tourism-reminder h2 { color: #4ade80; }
