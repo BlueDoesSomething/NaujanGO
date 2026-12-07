@@ -169,7 +169,7 @@ const Navbar = () => {
       <div className="navbar-container">
         <Link to="/" className="navbar-logo" aria-label="NaujanGO Home">
           <div className="logo-content">
-            <span className="logo-text">{t('brand')}</span>
+            <img className="navbar-logo-img" src="/logo-naujan-tourism.png" alt="NaujanGO" width="1509" height="294" />
             <span className="logo-subtitle">{t('discover_naujan')}</span>
           </div>
         </Link>

@@ -187,16 +187,26 @@
   }
 }
 
-.logo-text {
-  font-size: var(--font-size-h3, 1.75rem);
-  font-weight: var(--font-heading-weight, 800);
-  color: white;
-  letter-spacing: var(--font-heading-letter-spacing, -0.02em);
-  line-height: 1;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+/* Navbar wordmark (LOGONaujanTourism.png). The artwork is dark navy (#004485)
+   on a transparent field, so it needs a light plate behind it or it disappears
+   against the dark navbar. Padding is content-box because the global `*` reset
+   sets border-box, which would otherwise shrink the image inside its padding —
+   and the plate background switches with the theme while padding stays fixed,
+   so toggling dark mode does not shift the layout. */
+.navbar-logo-img {
+  display: block;
+  box-sizing: content-box;
+  height: 34px;
+  width: auto;
+  padding: 5px 10px;
+  background: transparent;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+[data-theme="dark"] .navbar-logo-img {
+  background: #ffffff;
 }
 
-/* Eco logo mark removed — wordmark only */
 .logo-subtitle {
   font-size: var(--font-size-nav, 0.75rem);
   font-weight: var(--font-body-weight, 500);
@@ -1016,8 +1026,9 @@ a.navbar-link.active,
     padding-right: 126px;
   }
   
-  .logo-text {
-    font-size: 1.5rem;
+  .navbar-logo-img {
+    height: 26px;
+    padding: 4px 8px;
   }
   
   .logo-subtitle {
