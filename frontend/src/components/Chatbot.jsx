@@ -5,6 +5,8 @@ import './Chatbot.css';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { getApiBaseUrl } from '../api';
+import useGeoNarration from '../hooks/useGeoNarration';
+import { renderGeoAnnouncement } from '../utils/geoNarration';
 
 const API_BASE_URL = getApiBaseUrl();
 
@@ -43,7 +45,9 @@ const chatbotTexts = {
     online: 'Online',
     close: 'Close chat',
     placeholder: 'Type your message...',
-    suggested: 'Try asking:'
+    suggested: 'Try asking:',
+    geo_guide: 'Nearby voice guide — automatically describe places around you',
+    geo_announce: 'You are now near {name}. {info}'
   },
   es: {
     welcome: '¡Hola! ¿Cómo puedo ayudarte hoy?',
@@ -53,7 +57,9 @@ const chatbotTexts = {
     online: 'En línea',
     close: 'Cerrar chat',
     placeholder: 'Escribe tu mensaje...',
-    suggested: 'Prueba preguntando:'
+    suggested: 'Prueba preguntando:',
+    geo_guide: 'Guía de voz cercana — describe automáticamente los lugares a tu alrededor',
+    geo_announce: 'Ahora estás cerca de {name}. {info}'
   },
   tl: {
     welcome: 'Kumusta! Paano kita matutulungan ngayon?',
@@ -63,7 +69,9 @@ const chatbotTexts = {
     online: 'Online',
     close: 'Isara ang chat',
     placeholder: 'I-type ang iyong mensahe...',
-    suggested: 'Subukan mong magtanong:'
+    suggested: 'Subukan mong magtanong:',
+    geo_guide: 'Gabay ng boses sa paligid — awtomatikong ilarawan ang mga lugar sa paligid mo',
+    geo_announce: 'Nasa malapit ka na ng {name}. {info}'
   },
   zh: {
     welcome: '你好！我可以如何帮助你？',
@@ -73,7 +81,9 @@ const chatbotTexts = {
     online: '在线',
     close: '关闭聊天',
     placeholder: '输入你的消息...',
-    suggested: '尝试询问：'
+    suggested: '尝试询问：',
+    geo_guide: '附近语音导览 — 自动介绍你周围的地方',
+    geo_announce: '你现在靠近{name}。{info}'
   },
   ja: {
     welcome: 'こんにちは！どのようにお手伝いできますか？',
@@ -83,7 +93,9 @@ const chatbotTexts = {
     online: 'オンライン',
     close: 'チャットを閉じる',
     placeholder: 'メッセージを入力してください...',
-    suggested: '次のように聞いてみてください：'
+    suggested: '次のように聞いてみてください：',
+    geo_guide: '周辺ボイスガイド — 周りの場所を自動で紹介します',
+    geo_announce: '現在{name}の近くにいます。{info}'
   },
   ko: {
     welcome: '안녕하세요! 어떻게 도와드릴까요?',
@@ -93,7 +105,9 @@ const chatbotTexts = {
     online: '온라인',
     close: '채팅 닫기',
     placeholder: '메시지를 입력하세요...',
-    suggested: '다음과 같이 물어보세요:'
+    suggested: '다음과 같이 물어보세요:',
+    geo_guide: '주변 음성 가이드 — 주변 장소를 자동으로 안내합니다',
+    geo_announce: '현재 {name} 근처에 있습니다. {info}'
   },
   fr: {
     welcome: 'Bonjour! Comment puis-je vous aider aujourd\'hui?',
@@ -103,7 +117,9 @@ const chatbotTexts = {
     online: 'En ligne',
     close: 'Fermer le chat',
     placeholder: 'Tapez votre message...',
-    suggested: 'Essayez de demander:'
+    suggested: 'Essayez de demander:',
+    geo_guide: 'Guide vocal à proximité — décrit automatiquement les lieux autour de vous',
+    geo_announce: 'Vous êtes maintenant près de {name}. {info}'
   },
   de: {
     welcome: 'Hallo! Wie kann ich Ihnen heute helfen?',
@@ -113,7 +129,9 @@ const chatbotTexts = {
     online: 'Online',
     close: 'Chat schließen',
     placeholder: 'Geben Sie Ihre Nachricht ein...',
-    suggested: 'Versuchen Sie zu fragen:'
+    suggested: 'Versuchen Sie zu fragen:',
+    geo_guide: 'Sprachführer in der Nähe — beschreibt automatisch Orte in Ihrer Umgebung',
+    geo_announce: 'Sie befinden sich jetzt in der Nähe von {name}. {info}'
   }
 };
 
@@ -239,6 +257,36 @@ const Chatbot = ({ language }) => {
   const inputTextRef = useRef('');
   const interimTextRef = useRef('');
   const startingAgentConversationRef = useRef(false);
+
+  // ── Nearby voice guide (GPS + text-to-speech) ──────────────────────────
+  const [geoGuideEnabled, setGeoGuideEnabled] = useState(() => {
+    try { return localStorage.getItem('naujan:geo-guide') === '1'; } catch { return false; }
+  });
+  const toggleGeoGuide = useCallback(() => {
+    setGeoGuideEnabled((prev) => {
+      const next = !prev;
+      try { localStorage.setItem('naujan:geo-guide', next ? '1' : '0'); } catch { /* storage blocked */ }
+      return next;
+    });
+  }, []);
+  const buildGeoAnnouncement = useCallback((poi) => {
+    const template = chatbotTexts[chatbotLanguage]?.geo_announce || chatbotTexts.en.geo_announce;
+    return renderGeoAnnouncement(template, poi);
+  }, [chatbotLanguage]);
+  const handleGeoAnnounce = useCallback((poi, text) => {
+    setMessages((prev) => [...prev, { sender: 'bot', text, timestamp: new Date() }]);
+    setShowSuggestions(false);
+    if (!isOpen) setHasNewMessage(true);
+  }, [isOpen]);
+  const { speaking: geoSpeaking, status: geoStatus, error: geoError } = useGeoNarration({
+    enabled: geoGuideEnabled,
+    lang: SPEECH_LANG_MAP[chatbotLanguage] || 'en-US',
+    buildText: buildGeoAnnouncement,
+    onAnnounce: handleGeoAnnounce,
+    isBusy: () => isListeningRef.current
+  });
+  const geoSpeakingRef = useRef(false);
+  useEffect(() => { geoSpeakingRef.current = geoSpeaking; }, [geoSpeaking]);
 
   const languages = [
     { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -693,7 +741,17 @@ const Chatbot = ({ language }) => {
     };
   }, []);
 
+  // Speech recognition and the nearby voice guide both need the audio path —
+  // drop dictation the moment the guide starts talking over it.
+  useEffect(() => {
+    if (geoSpeaking && isListeningRef.current) stopVoiceRecognition();
+  }, [geoSpeaking, stopVoiceRecognition]);
+
   const toggleVoiceRecognition = useCallback(async () => {
+    if (geoSpeakingRef.current) {
+      setVoiceError('The nearby guide is speaking. Try again in a moment.');
+      return;
+    }
     if (isListeningRef.current) {
       // Capture accumulated text before stopping
       const textToSend = (inputTextRef.current + ' ' + interimTextRef.current).trim();
@@ -1350,6 +1408,25 @@ const Chatbot = ({ language }) => {
           </button>
         </div>
         <div className="chatbot-header-actions">
+          <button
+            onClick={toggleGeoGuide}
+            aria-pressed={geoGuideEnabled}
+            aria-label={getText('geo_guide')}
+            className={`chatbot-action-button geo-guide-button${geoGuideEnabled ? ' active' : ''}${geoSpeaking ? ' speaking' : ''}`}
+            title={
+              geoStatus === 'unsupported'
+                ? 'Voice guide is not supported in this browser'
+                : geoError === 'denied'
+                  ? 'Location access is blocked — allow it to use the nearby guide'
+                  : getText('geo_guide')
+            }
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 21s-6-5.06-6-9.4a6 6 0 1 1 12 0c0 4.34-6 9.4-6 9.4z"></path>
+              <circle cx="12" cy="11.4" r="2.1"></circle>
+              <path d="M19.6 8.8a5 5 0 0 1 0 6.4"></path>
+            </svg>
+          </button>
           <div className="language-selector-container">
             <button
               onClick={() => setShowLanguageDropdown(!showLanguageDropdown)}
