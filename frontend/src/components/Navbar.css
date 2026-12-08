@@ -172,7 +172,7 @@
 .logo-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   animation: fadeIn 0.6s ease 0.2s both;
 }
 
@@ -207,12 +207,17 @@
   background: #ffffff;
 }
 
+/* Brand line under the logo. Centered on the logo block (`.logo-content` is
+   align-items: center) and floored at 1.05rem so it reads as a subtitle rather
+   than nav text, while still growing if the admin typography scale is raised. */
 .logo-subtitle {
-  font-size: var(--font-size-nav, 0.75rem);
-  font-weight: var(--font-body-weight, 500);
+  font-size: max(var(--font-size-nav, 0.95rem), 1.05rem);
+  font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   letter-spacing: var(--font-body-letter-spacing, 0em);
-  margin-top: 2px;
+  margin-top: 3px;
+  line-height: 1.3;
+  text-align: center;
 }
 
 /* Mobile Menu Toggle */
@@ -1032,7 +1037,7 @@ a.navbar-link.active,
   }
   
   .logo-subtitle {
-    font-size: 0.65rem;
+    font-size: max(var(--font-size-nav, 0.8rem), 0.9rem);
   }
   
   .nav-content {

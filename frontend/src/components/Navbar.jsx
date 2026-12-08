@@ -13,6 +13,7 @@ import {
   XIcon,
 } from './Icons';
 import { fetchAttractions } from '../api';
+import { loadCachedSetting, saveCachedSetting } from '../utils/siteSettingsCache';
 
 const HomeIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -45,8 +46,33 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [ecoSiteCount, setEcoSiteCount] = useState(null);
   const [ecoRating, setEcoRating] = useState(null);
+  const [branding, setBranding] = useState(() => loadCachedSetting('branding'));
   const dropdownRef = useRef(null);
   const buttonRef = useRef(null);
+
+  // Brand settings (navbar subtitle lives here). Seeded from cache so the first
+  // paint is correct, then refreshed from the API and kept in sync with the
+  // admin panel's live-save event.
+  useEffect(() => {
+    let mounted = true;
+    api.get('/admin/branding')
+      .then(res => {
+        if (!mounted || !res?.data) return;
+        saveCachedSetting('branding', res.data);
+        setBranding(res.data);
+      })
+      .catch(() => {});
+
+    const handleSettingsUpdated = (event) => {
+      if (event?.detail?.key !== 'branding' || !event.detail.data) return;
+      setBranding(event.detail.data);
+    };
+    window.addEventListener('naujan:settings-updated', handleSettingsUpdated);
+    return () => {
+      mounted = false;
+      window.removeEventListener('naujan:settings-updated', handleSettingsUpdated);
+    };
+  }, []);
 
   // Top meta bar: real one-time attraction count and average rating
   useEffect(() => {
@@ -170,7 +196,7 @@ const Navbar = () => {
         <Link to="/" className="navbar-logo" aria-label="NaujanGO Home">
           <div className="logo-content">
             <img className="navbar-logo-img" src="/logo-naujan-tourism.png" alt="NaujanGO" width="1509" height="294" />
-            <span className="logo-subtitle">{t('discover_naujan')}</span>
+            <span className="logo-subtitle">{branding && 'navbarSubtitle' in branding ? branding.navbarSubtitle : t('discover_naujan')}</span>
           </div>
         </Link>
 

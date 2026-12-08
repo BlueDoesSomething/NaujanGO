@@ -962,7 +962,7 @@ const AdminDashboard = () => {
   const [sectionsMsg, setSectionsMsg] = useState(null);
 
   // ── Branding ────────────────────────────────────────────────────────────
-  const [branding, setBranding] = useState({ siteName: 'NaujanGO', logoUrl: '', faviconUrl: '', tagline: 'Your Official Tourism Guide' });
+  const [branding, setBranding] = useState({ siteName: 'NaujanGO', logoUrl: '', faviconUrl: '', tagline: 'Your Official Tourism Guide', navbarSubtitle: 'Suloy Naujan' });
   const [brandingSaving, setBrandingSaving] = useState(false);
   const [brandingMsg, setBrandingMsg] = useState(null);
 
@@ -6673,18 +6673,36 @@ const AdminDashboard = () => {
                         {[
                           { key: 'siteName', label: 'Site Name', placeholder: 'NaujanGO' },
                           { key: 'tagline', label: 'Tagline', placeholder: 'Your Official Tourism Guide' },
-                        ].map(({ key, label, placeholder }) => (
+                          { key: 'navbarSubtitle', label: 'Navbar Subtitle', placeholder: 'Suloy Naujan', hint: 'Centered under the logo in the top navigation. Applies to all languages. Leave empty to hide it.' },
+                        ].map(({ key, label, placeholder, hint }) => (
                           <div key={key} style={{ marginBottom: '1.1rem' }}>
                             <label style={{ display: 'block', fontWeight: 700, fontSize: '0.875rem', color: '#374151', marginBottom: '0.4rem' }}>{label}</label>
-                            <input type="text" value={branding[key]} maxLength={80}
+                            <input type="text" value={branding[key] ?? ''} maxLength={80}
                               onChange={e => setBranding(p => ({ ...p, [key]: e.target.value }))}
                               className="gov-input" style={{ marginTop: 0 }} placeholder={placeholder} />
+                            {hint && <div style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: '0.3rem', lineHeight: 1.45 }}>{hint}</div>}
                           </div>
                         ))}
                         {/* Preview */}
                         <div style={{ marginTop: '1rem', padding: '1rem', background: '#f9fafb', borderRadius: 10, border: '1px solid #e5e7eb' }}>
                           <div style={{ fontWeight: 900, fontSize: '1.4rem', color: '#16a34a' }}>{branding.siteName || 'NaujanGO'}</div>
                           <div style={{ fontSize: '0.82rem', color: '#6b7280', marginTop: '0.25rem' }}>{branding.tagline || 'Your Official Tourism Guide'}</div>
+                        </div>
+                        {/* Navbar subtitle preview */}
+                        <div style={{ marginTop: '1rem', padding: '1rem', background: '#0f172a', borderRadius: 10, border: '1px solid #e5e7eb' }}>
+                          <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: '0.6rem' }}>Navbar preview</div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 0 }}>
+                              <div style={{ background: '#fff', borderRadius: 6, padding: '3px 8px', fontSize: '0.7rem', fontWeight: 900, color: '#004485', letterSpacing: '0.04em' }}>{branding.siteName || 'NaujanGO'}</div>
+                              {branding.navbarSubtitle ? (
+                                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'rgba(255,255,255,0.9)', marginTop: 3, textAlign: 'center' }}>{branding.navbarSubtitle}</span>
+                              ) : (
+                                <span style={{ fontSize: '0.72rem', fontStyle: 'italic', color: '#64748b', marginTop: 3 }}>(hidden)</span>
+                              )}
+                            </div>
+                            <span style={{ fontSize: '0.82rem', color: '#e2e8f0' }}>Home</span>
+                            <span style={{ fontSize: '0.82rem', color: '#e2e8f0' }}>Attractions</span>
+                          </div>
                         </div>
                       </div>
                       <div style={{ background: 'white', borderRadius: 16, padding: '1.75rem', boxShadow: '0 2px 12px rgba(0,0,0,0.07)', border: '1px solid #e5e7eb' }}>

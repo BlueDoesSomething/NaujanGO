@@ -259,6 +259,8 @@ const BRANDING_DEFAULT = {
   logoUrl: '',
   faviconUrl: '',
   tagline: 'Your Official Tourism Guide',
+  // Brand line rendered under the logo in the navbar. Empty string hides it.
+  navbarSubtitle: 'Suloy Naujan',
 };
 
 const AUTH_PAGES_DEFAULT = {
