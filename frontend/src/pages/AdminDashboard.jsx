@@ -793,7 +793,7 @@ const AdminDashboard = () => {
   const [siteThemeMsg, setSiteThemeMsg] = useState(null);
 
   // ── Hero Extended ───────────────────────────────────────────────────────
-  const [heroExtended, setHeroExtended] = useState({ title: 'Discover Naujan', subtitle: 'Oriental Mindoro, Philippines', autoplay: true, intervalSeconds: 5 });
+  const [heroExtended, setHeroExtended] = useState({ title: 'Suloy Naujan', subtitle: 'Oriental Mindoro, Philippines', autoplay: true, intervalSeconds: 5 });
   const [heroExtSaving, setHeroExtSaving] = useState(false);
   const [heroExtMsg, setHeroExtMsg] = useState(null);
 
@@ -5389,7 +5389,7 @@ const AdminDashboard = () => {
                               {previewImg && <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${previewImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />}
                               <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(135deg, rgba(${overlayRgb}, ${(heroSettings.overlayOpacity * 0.9).toFixed(2)}) 0%, rgba(${overlayRgb}, ${heroSettings.overlayOpacity.toFixed(2)}) 100%)` }} />
                               <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'white', textAlign: 'center', padding: '1rem' }}>
-                                <div style={{ fontSize: '1.35rem', fontWeight: 900, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>Discover Naujan</div>
+                                <div style={{ fontSize: '1.35rem', fontWeight: 900, textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>Suloy Naujan</div>
                                 <div style={{ fontSize: '0.82rem', marginTop: '0.4rem', opacity: 0.9 }}>Oriental Mindoro, Philippines</div>
                               </div>
                             </div>
@@ -5443,7 +5443,7 @@ const AdminDashboard = () => {
                             <label style={{ display: 'block', fontWeight: 700, fontSize: '0.875rem', color: '#374151', marginBottom: '0.4rem' }}>Headline</label>
                             <input type="text" value={heroExtended.title} maxLength={80}
                               onChange={e => setHeroExtended(p => ({ ...p, title: e.target.value }))}
-                              className="gov-input" style={{ marginBottom: '1rem', marginTop: 0 }} placeholder="Discover Naujan" />
+                              className="gov-input" style={{ marginBottom: '1rem', marginTop: 0 }} placeholder="Suloy Naujan" />
                             <label style={{ display: 'block', fontWeight: 700, fontSize: '0.875rem', color: '#374151', marginBottom: '0.4rem' }}>Subtitle</label>
                             <input type="text" value={heroExtended.subtitle} maxLength={120}
                               onChange={e => setHeroExtended(p => ({ ...p, subtitle: e.target.value }))}
@@ -6319,7 +6319,7 @@ const AdminDashboard = () => {
                               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid #e5e7eb' }}>
                                 <div>
                                   <p style={{ margin: 0, fontFamily: typography.headingFont, fontSize: scaleTypographyLength(typography.h3Size, scaleFactor), fontWeight: Number(typography.headingWeight), lineHeight: typography.headingLineHeight, letterSpacing: `${typography.headingLetterSpacing}em`, color: '#0f172a' }}>NaujanGO</p>
-                                  <p style={{ ...previewBodyStyle, fontSize: scaleTypographyLength(typography.navFontSize, scaleFactor), color: '#64748b' }}>Discover Naujan</p>
+                                  <p style={{ ...previewBodyStyle, fontSize: scaleTypographyLength(typography.navFontSize, scaleFactor), color: '#64748b' }}>Suloy Naujan</p>
                                 </div>
                                 <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                                   {['Home', 'Attractions', 'Hotels'].map(item => (
@@ -6330,7 +6330,7 @@ const AdminDashboard = () => {
 
                               <div style={{ maxWidth: typography.contentMaxWidth, margin: '0 auto', padding: '1.5rem 1.25rem 1.75rem' }}>
                                 <p style={{ ...previewBodyStyle, marginBottom: '0.75rem', color: '#16a34a', fontWeight: 700 }}>Featured Destination</p>
-                                <h1 style={{ ...previewHeadingStyle, marginBottom: '0.75rem' }}>Discover Naujan</h1>
+                                <h1 style={{ ...previewHeadingStyle, marginBottom: '0.75rem' }}>Suloy Naujan</h1>
                                 <h3 style={{ ...previewSubheadingStyle, marginBottom: '0.75rem' }}>Oriental Mindoro, Philippines</h3>
                                 <p style={{ ...previewBodyStyle, maxWidth: '62ch', marginBottom: '1.25rem' }}>Explore waterfalls, lakes, eco-parks, and local stays with a typography system that improves hierarchy, readability, and trust across the site.</p>
                                 <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>

@@ -47,7 +47,7 @@ const HeroSlideshow = ({ title, subtitle, height = '500px', images: customImages
   const rgb = hexToRgb(overlayColor);
   const overlayBg = `linear-gradient(135deg, rgba(${rgb}, ${(overlayOpacity * 0.9).toFixed(2)}) 0%, rgba(${rgb}, ${overlayOpacity.toFixed(2)}) 100%)`;
 
-  const effectiveTitle = title || heroExtended?.title || 'Discover Naujan';
+  const effectiveTitle = title || heroExtended?.title || 'Suloy Naujan';
   const effectiveSubtitle = subtitle || heroExtended?.subtitle || '';
   const effectiveAutoPlay = heroExtended ? heroExtended.autoplay : autoPlay;
   const intervalMs = heroExtended?.intervalSeconds ? heroExtended.intervalSeconds * 1000 : 5000;

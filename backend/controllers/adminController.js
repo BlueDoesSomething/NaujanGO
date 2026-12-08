@@ -151,7 +151,7 @@ const SITE_THEME_DEFAULT = {
 };
 
 const HERO_EXTENDED_DEFAULT = {
-  title: 'Discover Naujan',
+  title: 'Suloy Naujan',
   subtitle: 'Oriental Mindoro, Philippines',
   autoplay: true,
   intervalSeconds: 5,
