@@ -29,6 +29,11 @@ const ChevronIcon = ({ size = 14 }) => (
   </svg>
 );
 
+// Bundled wordmarks: the navy artwork needs a light plate to read, the white
+// cutout is drawn for the dark bar and must be shown bare.
+const DEFAULT_LOGO_LIGHT = '/logo-naujan-tourism.png';
+const DEFAULT_LOGO_DARK = '/logo-naujan-tourism-dark.png';
+
 const Navbar = () => {
   const { isLoggedIn, user, logout, loading } = useAuth();
   const location = useLocation();
@@ -74,15 +79,17 @@ const Navbar = () => {
     };
   }, []);
 
-  // Logo: admin-provided art wins, with a dark-mode variant while dark theme is
-  // on. The bundled navy wordmark only reads on a light plate, so the plate is
-  // suppressed when a purpose-made dark logo is in play. A bad admin URL falls
-  // back to the bundled asset instead of leaving an invisible logo behind.
+  // Logo: dark theme gets its own art — an admin-supplied one if set, otherwise
+  // the bundled white cutout. Only a dark-drawn asset needs no plate, so the
+  // plate is dropped exactly then. A bad admin URL falls back to the bundled
+  // navy wordmark (with its plate) rather than leaving an invisible logo.
   const [logoBroken, setLogoBroken] = useState(false);
-  const usingDarkLogo = !logoBroken && isDark && Boolean(branding?.logoUrlDark);
+  const usingDarkLogo = !logoBroken && isDark;
   const logoSrc = logoBroken
-    ? '/logo-naujan-tourism.png'
-    : (usingDarkLogo ? branding.logoUrlDark : (branding?.logoUrl || '/logo-naujan-tourism.png'));
+    ? DEFAULT_LOGO_LIGHT
+    : (isDark
+      ? (branding?.logoUrlDark || DEFAULT_LOGO_DARK)
+      : (branding?.logoUrl || DEFAULT_LOGO_LIGHT));
 
   // A newly saved URL (or a theme flip) is a fresh chance to load.
   useEffect(() => { setLogoBroken(false); }, [branding?.logoUrl, branding?.logoUrlDark, isDark]);

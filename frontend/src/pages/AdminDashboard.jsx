@@ -6702,7 +6702,7 @@ const AdminDashboard = () => {
                           </div>
                         )}
                         <label style={{ display: 'block', fontWeight: 700, fontSize: '0.875rem', color: '#374151', marginBottom: '0.4rem' }}>
-                          Dark Mode Logo URL <span style={{ fontWeight: 400, color: '#9ca3af' }}>(shown in dark mode, no white plate)</span>
+                          Dark Mode Logo URL <span style={{ fontWeight: 400, color: '#9ca3af' }}>(shown in dark mode, no white plate — defaults to the bundled white wordmark)</span>
                         </label>
                         <input type="url" value={branding.logoUrlDark ?? ''}
                           onChange={e => setBranding(p => ({ ...p, logoUrlDark: e.target.value }))}
