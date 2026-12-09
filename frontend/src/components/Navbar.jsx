@@ -50,7 +50,7 @@ const Navbar = () => {
   const dropdownRef = useRef(null);
   const buttonRef = useRef(null);
 
-  // Brand settings (navbar subtitle lives here). Seeded from cache so the first
+  // Brand settings: navbar subtitle and the light/dark logos. Seeded from cache so the first
   // paint is correct, then refreshed from the API and kept in sync with the
   // admin panel's live-save event.
   useEffect(() => {
@@ -73,6 +73,19 @@ const Navbar = () => {
       window.removeEventListener('naujan:settings-updated', handleSettingsUpdated);
     };
   }, []);
+
+  // Logo: admin-provided art wins, with a dark-mode variant while dark theme is
+  // on. The bundled navy wordmark only reads on a light plate, so the plate is
+  // suppressed when a purpose-made dark logo is in play. A bad admin URL falls
+  // back to the bundled asset instead of leaving an invisible logo behind.
+  const [logoBroken, setLogoBroken] = useState(false);
+  const usingDarkLogo = !logoBroken && isDark && Boolean(branding?.logoUrlDark);
+  const logoSrc = logoBroken
+    ? '/logo-naujan-tourism.png'
+    : (usingDarkLogo ? branding.logoUrlDark : (branding?.logoUrl || '/logo-naujan-tourism.png'));
+
+  // A newly saved URL (or a theme flip) is a fresh chance to load.
+  useEffect(() => { setLogoBroken(false); }, [branding?.logoUrl, branding?.logoUrlDark, isDark]);
 
   // Top meta bar: real one-time attraction count and average rating
   useEffect(() => {
@@ -195,7 +208,11 @@ const Navbar = () => {
       <div className="navbar-container">
         <Link to="/" className="navbar-logo" aria-label="NaujanGO Home">
           <div className="logo-content">
-            <img className="navbar-logo-img" src="/logo-naujan-tourism.png" alt="NaujanGO" width="1509" height="294" />
+            <img
+              className={`navbar-logo-img${usingDarkLogo ? ' navbar-logo-img--bare' : ''}`}
+              src={logoSrc}
+              onError={() => setLogoBroken(true)}
+              alt="NaujanGO" width="1509" height="294" />
             <span className="logo-subtitle">{branding && 'navbarSubtitle' in branding ? branding.navbarSubtitle : t('discover_naujan')}</span>
           </div>
         </Link>

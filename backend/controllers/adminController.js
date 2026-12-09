@@ -257,6 +257,9 @@ const HOMEPAGE_SECTIONS_DEFAULT = {
 const BRANDING_DEFAULT = {
   siteName: 'NaujanGO',
   logoUrl: '',
+  // Shown in the navbar while the site is in dark mode. Empty falls back to
+  // logoUrl, then to the bundled navy wordmark (which needs the white plate).
+  logoUrlDark: '',
   faviconUrl: '',
   tagline: 'Your Official Tourism Guide',
   // Brand line rendered under the logo in the navbar. Empty string hides it.

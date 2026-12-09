@@ -201,10 +201,23 @@
   padding: 5px 10px;
   background: transparent;
   border-radius: 10px;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, border-radius 0.3s ease, box-shadow 0.3s ease;
 }
 [data-theme="dark"] .navbar-logo-img {
-  background: #ffffff;
+  /* Soft pill rather than a hard white rectangle: translucent so the bar reads
+     through the edge, fully rounded, and lifted off the background with a
+     shadow instead of butting against it. */
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* A dark-mode logo is drawn for the dark bar, so it must not get the white
+   plate the default navy artwork needs. Higher specificity than the rule
+   above so it wins without !important. */
+[data-theme="dark"] .navbar-logo-img.navbar-logo-img--bare {
+  background: transparent;
+  box-shadow: none;
 }
 
 /* Brand line under the logo. Centered on the logo block (`.logo-content` is
